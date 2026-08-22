@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samuel Oliveira — Profissional de Dados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F7FAFC;
+    --surface: #FFFFFF;
+    --surface-alt: #EEF3F8;
+    --border: #DDE6EF;
+    --text: #0B1C2C;
+    --text-muted: #55697D;
+    --text-faint: #8598AB;
+    --accent-blue: #2457E0;
+    --accent-cyan: #06AECD;
+    --accent-cyan-soft: rgba(6, 174, 205, 0.10);
+    --accent-blue-soft: rgba(36, 87, 224, 0.08);
+    --gradient: linear-gradient(120deg, var(--accent-blue), var(--accent-cyan));
+    --radius: 14px;
+    --max-w: 1080px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; text-decoration:none; }
+
+  .wrap{ max-width: var(--max-w); margin:0 auto; padding: 0 32px; }
+
+  h1, h2, h3, .display{ font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+
+  .mono{ font-family: 'JetBrains Mono', monospace; }
+
+  ::selection{ background: var(--accent-cyan-soft); color: var(--text); }
+
+  :focus-visible{
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(247, 250, 252, 0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 72px;
+  }
+
+  .logo{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size: 1.05rem;
+    display:flex; align-items:center; gap:8px;
+  }
+
+  .logo .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--gradient);
+    box-shadow: 0 0 0 4px var(--accent-cyan-soft);
+  }
+
+  .nav-links{ display:flex; gap: 32px; }
+
+  .nav-links a{
+    font-size: 0.9rem; color: var(--text-muted); font-weight:500;
+    position:relative; padding: 4px 0;
+    transition: color .2s ease;
+  }
+
+  .nav-links a:hover{ color: var(--text); }
+
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-2px;
+    width:0; height:2px; background: var(--gradient);
+    transition: width .25s ease;
+  }
+
+  .nav-links a:hover::after{ width:100%; }
+
+  @media (max-width: 720px){ .nav-links{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding: 96px 0 88px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-grid-bg{
+    position:absolute; inset:0;
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 70% 30%, black 10%, transparent 75%);
+            mask-image: radial-gradient(ellipse 80% 60% at 70% 30%, black 10%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .hero-inner{ position:relative; display:grid; grid-template-columns: 1.3fr 0.9fr; gap: 48px; align-items:center; }
+
+  @media (max-width: 860px){ .hero-inner{ grid-template-columns: 1fr; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size: 0.78rem;
+    color: var(--accent-blue); background: var(--accent-blue-soft);
+    border: 1px solid var(--accent-blue-soft);
+    padding: 6px 12px; border-radius: 100px; margin-bottom: 22px;
+  }
+
+  .eyebrow .pulse{
+    width:6px; height:6px; border-radius:50%; background: var(--accent-cyan);
+    box-shadow: 0 0 0 0 rgba(6,174,205,0.6);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(6,174,205,0.5); }
+    70%{ box-shadow: 0 0 0 7px rgba(6,174,205,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(6,174,205,0); }
+  }
+
+  .hero h1{
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+    font-weight: 700; line-height: 1.08; margin-bottom: 18px;
+  }
+
+  .hero h1 span{
+    background: var(--gradient);
+    -webkit-background-clip: text; background-clip:text; color: transparent;
+  }
+
+  .hero p.lead{
+    color: var(--text-muted); font-size: 1.05rem; max-width: 54ch; margin-bottom: 30px;
+  }
+
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom: 34px; }
+
+  .btn{
+    font-family:'Inter', sans-serif; font-weight:600; font-size:0.92rem;
+    padding: 13px 24px; border-radius: 10px; cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary{
+    background: var(--text); color: #fff;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 10px 20px rgba(11,28,44,0.18); }
+
+  .btn-ghost{
+    background: transparent; color: var(--text); border-color: var(--border);
+  }
+  .btn-ghost:hover{ border-color: var(--accent-blue); color: var(--accent-blue); transform: translateY(-2px); }
+
+  .social-row{ display:flex; gap: 18px; }
+
+  .social-row a{
+    font-size:0.85rem; color: var(--text-muted); font-weight:500;
+    display:flex; align-items:center; gap:6px;
+    border-bottom: 1px solid transparent;
+  }
+  .social-row a:hover{ color: var(--accent-blue); border-color: var(--accent-blue); }
+
+  /* Sparkline signature */
+  .spark-card{
+    background: var(--surface);
+    border:1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 22px 18px;
+    box-shadow: 0 20px 40px -25px rgba(11,28,44,0.25);
+  }
+
+  .spark-card .top-row{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem; color: var(--text-faint);
+    margin-bottom: 14px;
+  }
+
+  .spark-card .top-row .lights{ display:flex; gap:6px; }
+  .spark-card .top-row .lights span{ width:7px; height:7px; border-radius:50%; background: var(--border); }
+
+  svg.spark path.line{
+    fill:none; stroke: url(#sparkGradient); stroke-width: 2.4;
+    stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray: 620; stroke-dashoffset: 620;
+    animation: draw 2.4s ease forwards .3s;
+  }
+
+  svg.spark path.fillarea{ fill: url(#sparkFill); opacity:0; animation: fadein 1s ease forwards 1.6s; }
+
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+  @keyframes fadein{ to{ opacity:1; } }
+
+  .spark-meta{ display:flex; justify-content:space-between; margin-top:14px; }
+  .spark-meta div span{ display:block; }
+  .spark-meta .label{ font-size:0.72rem; color: var(--text-faint); font-family:'JetBrains Mono', monospace; }
+  .spark-meta .value{ font-size:1.05rem; font-weight:600; margin-top:2px; }
+
+  @media (prefers-reduced-motion: reduce){
+    svg.spark path.line{ animation:none; stroke-dashoffset:0; }
+    svg.spark path.fillarea{ animation:none; opacity:1; }
+    .eyebrow .pulse{ animation:none; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 84px 0; border-bottom: 1px solid var(--border); }
+
+  .section-head{ margin-bottom: 44px; max-width: 60ch; }
+
+  .section-tag{
+    font-family:'JetBrains Mono', monospace; font-size:0.76rem; color: var(--accent-cyan);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; display:block;
+  }
+
+  .section-head h2{ font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight:600; }
+  .section-head p{ color: var(--text-muted); margin-top:10px; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 900px){ .skills-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px){ .skills-grid{ grid-template-columns: 1fr; } }
+
+  .skill-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; transition: border-color .2s ease, transform .2s ease;
+  }
+  .skill-card:hover{ border-color: var(--accent-cyan); transform: translateY(-3px); }
+
+  .skill-card .icon{
+    width:38px; height:38px; border-radius:9px; margin-bottom:16px;
+    background: var(--gradient); display:flex; align-items:center; justify-content:center;
+    color:#fff; font-family:'JetBrains Mono', monospace; font-weight:600; font-size:0.85rem;
+  }
+
+  .skill-card h3{ font-size:1rem; font-weight:600; margin-bottom:10px; }
+
+  .tag-row{ display:flex; flex-wrap:wrap; gap:6px; }
+
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem;
+    background: var(--surface-alt); border:1px solid var(--border);
+    color: var(--text-muted); padding: 4px 9px; border-radius:6px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .filter-row{ display:flex; gap:10px; margin-bottom: 32px; flex-wrap:wrap; }
+
+  .filter-btn{
+    font-family:'JetBrains Mono', monospace; font-size:0.8rem;
+    background: var(--surface); border:1px solid var(--border); color: var(--text-muted);
+    padding: 8px 16px; border-radius: 100px; cursor:pointer; transition: all .18s ease;
+  }
+  .filter-btn:hover{ border-color: var(--accent-blue); color: var(--text); }
+  .filter-btn.active{ background: var(--text); color:#fff; border-color: var(--text); }
+
+  .projects-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 780px){ .projects-grid{ grid-template-columns: 1fr; } }
+
+  .project-card{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius);
+    overflow:hidden; display:flex; flex-direction:column;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .project-card:hover{ transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(11,28,44,0.3); border-color: var(--accent-cyan); }
+
+  .project-visual{
+    height: 150px; background: var(--surface-alt);
+    display:flex; align-items:flex-end; gap:6px; padding: 20px 24px;
+    position:relative; border-bottom:1px solid var(--border);
+  }
+
+  .project-visual::before{
+    content: 'PREVIEW'; position:absolute; top:12px; right:14px;
+    font-family:'JetBrains Mono', monospace; font-size:0.62rem; color: var(--text-faint);
+    letter-spacing: 0.08em;
+    z-index: 2;
+    background: rgba(11,28,44,0.55); color:#fff;
+    padding: 2px 8px; border-radius: 100px;
+  }
+
+  .bar{ flex:1; border-radius: 4px 4px 0 0; background: var(--gradient); opacity:0.85; }
+
+  .project-visual.has-img{
+    padding: 0; height: 190px;
+    background: var(--surface-alt);
+    position: relative;
+  }
+  .project-visual.has-img.single{ display:block; }
+
+  /* Carousel (usado quando há mais de 1 imagem) */
+  .project-visual.carousel{ overflow: hidden; }
+
+  .carousel-track{ position:relative; width:100%; height:100%; }
+
+  .carousel-slide{
+    position:absolute; inset:0; opacity:0; visibility:hidden;
+    transition: opacity .4s ease;
+  }
+  .carousel-slide.active{ opacity:1; visibility:visible; }
+
+  .carousel-slide img{ width:100%; height:100%; object-fit:cover; object-position: top; }
+
+  .carousel-nav{
+    position:absolute; top:50%; transform: translateY(-50%);
+    width: 28px; height: 28px; border-radius:50%;
+    background: rgba(11,28,44,0.55); color:#fff; border:none;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:0.8rem; z-index:3;
+    opacity:0; transition: opacity .2s ease, background .2s ease;
+  }
+  .project-visual.carousel:hover .carousel-nav{ opacity:1; }
+  .carousel-nav:hover{ background: rgba(11,28,44,0.8); }
+  .carousel-nav.prev{ left:10px; }
+  .carousel-nav.next{ right:10px; }
+
+  .carousel-dots{
+    position:absolute; bottom:10px; left:50%; transform: translateX(-50%);
+    display:flex; gap:6px; z-index:3;
+  }
+  .carousel-dots button{
+    width:6px; height:6px; border-radius:50%; border:none; padding:0;
+    background: rgba(255,255,255,0.55); cursor:pointer;
+    box-shadow: 0 0 0 1px rgba(11,28,44,0.15);
+    transition: background .2s ease, transform .2s ease;
+  }
+  .carousel-dots button.active{ background:#fff; transform: scale(1.25); }
+
+  .project-visual.has-img img{
+    width: 100%; height: 100%; object-fit: cover; object-position: top;
+    display:block; cursor: zoom-in; transition: transform .35s ease, filter .35s ease;
+    filter: saturate(1.03);
+  }
+  .project-card:hover .project-visual.has-img img{ transform: scale(1.035); }
+
+  .project-body{ padding: 24px; display:flex; flex-direction:column; gap:14px; flex:1; }
+
+  .project-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+
+  .project-body h3{ font-size:1.12rem; font-weight:600; }
+
+  .status-pill{
+    font-family:'JetBrains Mono', monospace; font-size:0.68rem;
+    background: var(--accent-cyan-soft); color: var(--accent-cyan);
+    padding: 4px 10px; border-radius: 100px; white-space:nowrap;
+    border: 1px solid rgba(6,174,205,0.25);
+  }
+
+  .project-body p.desc{ color: var(--text-muted); font-size:0.92rem; flex:1; }
+
+  .project-links{ display:flex; gap:14px; font-size:0.85rem; font-weight:500; margin-top:6px; }
+  .project-links a{ color: var(--accent-blue); }
+  .project-links a:hover{ text-decoration: underline; }
+  .project-links .disabled{
+    color: var(--text-faint); cursor:default;
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem;
+  }
+
+  /* ghost card */
+  .project-card.ghost{
+    align-items:center; justify-content:center; text-align:center;
+    border-style:dashed; background: transparent; padding: 40px 24px;
+    color: var(--text-faint);
+  }
+  .project-card.ghost:hover{ transform:none; box-shadow:none; border-color: var(--accent-blue); }
+  .project-card.ghost .plus{
+    width:40px; height:40px; border-radius:50%; border:1px dashed var(--border);
+    display:flex; align-items:center; justify-content:center; margin: 0 auto 14px;
+    font-size:1.2rem; color: var(--text-faint);
+  }
+  .project-card.ghost p{ font-size:0.88rem; max-width: 26ch; margin: 0 auto; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{ position:relative; padding-left: 28px; }
+  .timeline::before{
+    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+    background: var(--border);
+  }
+
+  .timeline-item{ position:relative; padding-bottom: 6px; }
+  .timeline-item::before{
+    content:''; position:absolute; left:-28px; top:5px; width:11px; height:11px; border-radius:50%;
+    background: var(--surface); border: 2px solid var(--accent-blue);
+  }
+
+  .timeline-item .when{
+    font-family:'JetBrains Mono', monospace; font-size:0.76rem; color: var(--accent-blue); display:block; margin-bottom:6px;
+  }
+  .timeline-item h3{ font-size:1.05rem; font-weight:600; }
+  .timeline-item .company{ color: var(--text-muted); font-size:0.92rem; margin-top:2px; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ padding: 78px 0 40px; }
+
+  .contact-card{
+    background: var(--text); color: #fff; border-radius: 20px;
+    padding: 56px 48px; display:flex; justify-content:space-between; align-items:center;
+    gap: 32px; position:relative; overflow:hidden;
+  }
+  @media (max-width: 700px){ .contact-card{ flex-direction:column; align-items:flex-start; text-align:left; } }
+
+  .contact-card::after{
+    content:''; position:absolute; width:340px; height:340px; border-radius:50%;
+    background: var(--gradient); opacity:0.18; filter: blur(60px);
+    right:-80px; top:-120px;
+  }
+
+  .contact-card h2{ font-size: clamp(1.4rem, 2.6vw, 2rem); margin-bottom:10px; position:relative; }
+  .contact-card p{ color: rgba(255,255,255,0.65); max-width: 42ch; position:relative; }
+
+  .contact-links{ display:flex; gap:12px; flex-wrap:wrap; position:relative; }
+
+  .contact-links a{
+    background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+    padding: 12px 20px; border-radius:10px; font-size:0.88rem; font-weight:500;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .contact-links a:hover{ background: rgba(255,255,255,0.16); transform: translateY(-2px); }
+
+  .bottom-note{
+    text-align:center; margin-top: 36px; color: var(--text-faint); font-size:0.8rem;
+    font-family:'JetBrains Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span> Samuel Oliveira</div>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#skills">Skills</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a href="#contato" class="btn btn-ghost" style="padding:9px 18px; font-size:0.85rem;">Contato</a>
+  </nav>
+</header>
+
+<section class="hero" id="sobre">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span> Disponível para novos projetos</div>
+      <h1>Transformo dados operacionais em <span>decisões estratégicas.</span></h1>
+      <p class="lead">
+        Analista de Dados focado no desenvolvimento de soluções analíticas, automação e inteligência de dados.
+        Experiência sólida no tratamento e análise de dados operacionais e de controle de qualidade,
+        utilizando Python, SQL, Power BI e Excel avançado para transformar volumes de dados em dashboards
+        estratégicos, automações de rotina e suporte à tomada de decisão.
+      </p>
+      <div class="hero-actions">
+        <a href="#projetos" class="btn btn-primary">Ver projetos →</a>
+        <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
+      </div>
+      <div class="social-row">
+        <a href="https://linkedin.com/in/samueloliveirama/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/samuel-74/" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="mailto:samuelrs74@gmail.com">samuelrs74@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="spark-card" aria-hidden="true">
+      <div class="top-row">
+        <span>qualidade_dashboard.pbix</span>
+        <span class="lights"><span></span><span></span><span></span></span>
+      </div>
+      <svg class="spark" viewBox="0 0 320 120" width="100%" height="120">
+        <defs>
+          <linearGradient id="sparkGradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#2457E0"/>
+            <stop offset="100%" stop-color="#06AECD"/>
+          </linearGradient>
+          <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#06AECD" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#06AECD" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="fillarea" d="M0,90 L20,78 L45,84 L70,55 L95,62 L120,40 L145,48 L170,26 L195,35 L220,18 L245,30 L270,14 L295,22 L320,10 L320,120 L0,120 Z"/>
+        <path class="line" d="M0,90 L20,78 L45,84 L70,55 L95,62 L120,40 L145,48 L170,26 L195,35 L220,18 L245,30 L270,14 L295,22 L320,10"/>
+      </svg>
+      <div class="spark-meta">
+        <div>
+          <span class="label mono">CONFORMIDADE</span>
+          <span class="value">98,4%</span>
+        </div>
+        <div>
+          <span class="label mono">ATUALIZAÇÃO</span>
+          <span class="value">Automática</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">// Stack técnica</span>
+      <h2>Ferramentas que uso no dia a dia</h2>
+      <p>Da coleta e tratamento à visualização e automação — um fluxo completo de dados.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="icon">Py</div>
+        <h3>Python</h3>
+        <div class="tag-row">
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Seaborn</span>
+          <span class="tag">REGEX</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon">DB</div>
+        <h3>SQL</h3>
+        <div class="tag-row">
+          <span class="tag">Consultas</span>
+          <span class="tag">Modelagem</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon">BI</div>
+        <h3>Power BI</h3>
+        <div class="tag-row">
+          <span class="tag">DAX avançado</span>
+          <span class="tag">Modelagem de dados</span>
+          <span class="tag">Power Query M</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon">XL</div>
+        <h3>Excel</h3>
+        <div class="tag-row">
+          <span class="tag">Avançado</span>
+          <span class="tag">VBA</span>
+          <span class="tag">REGEX</span>
+          <span class="tag">Power Query M</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">// Projetos</span>
+      <h2>Soluções aplicadas a dados reais</h2>
+      <p>Projetos organizados por stack — filtre para ver por tecnologia.</p>
+    </div>
+
+    <div class="filter-row" role="tablist" aria-label="Filtrar projetos por stack">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="python">Python</button>
+      <button class="filter-btn" data-filter="powerbi">Power BI</button>
+      <button class="filter-btn" data-filter="vba">VBA</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+      <article class="project-card" data-stack="python powerbi">
+        <div class="project-visual has-img carousel" id="carousel-report">
+          <div class="carousel-track">
+            <a class="carousel-slide active" data-index="0" href="src/report_semanal_1.jpeg" target="_blank" rel="noopener" aria-label="Ampliar imagem 1 de 2: visão geral do dashboard de conformidade">
+              <img src="src/report_semanal_1.jpeg" alt="Dashboard Power BI de acompanhamento mensal de conformidade">
+            </a>
+            <a class="carousel-slide" data-index="1" href="src/report_semanal_2.jpeg" target="_blank" rel="noopener" aria-label="Ampliar imagem 2 de 2: detalhe por município e ETA">
+              <img src="src/report_semanal_2.jpeg" alt="Detalhe do dashboard Power BI por município e ETA">
+            </a>
+          </div>
+          <button type="button" class="carousel-nav prev" aria-label="Imagem anterior">‹</button>
+          <button type="button" class="carousel-nav next" aria-label="Próxima imagem">›</button>
+          <div class="carousel-dots">
+            <button type="button" class="active" aria-label="Ir para imagem 1"></button>
+            <button type="button" aria-label="Ir para imagem 2"></button>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-top">
+            <h3>Report Semanal de Qualidade</h3>
+            <span class="status-pill">Concluído</span>
+          </div>
+          <p class="desc">
+            Estruturação, tratamento e visualização de dados de qualidade no setor de saneamento,
+            com um report automatizado enviado periodicamente por e-mail — reduzindo o trabalho manual
+            de consolidação e acelerando a tomada de decisão.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Automação de e-mail</span>
+          </div>
+          <div class="project-links">
+            <span class="disabled">🔒 Repositório privado</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-stack="vba">
+        <div class="project-visual has-img single">
+          <a href="src/renomear_relatorios.jpeg" target="_blank" rel="noopener" aria-label="Ampliar imagem do fluxo de renomeação automática">
+            <img src="src/renomear_relatorios.jpeg" alt="Fluxo de renomeação automatizada de relatórios em PDF via VBA">
+          </a>
+        </div>
+        <div class="project-body">
+          <div class="project-top">
+            <h3>Renomeação automática com VBA</h3>
+            <span class="status-pill">Concluído</span>
+          </div>
+          <p class="desc">
+            Macro em VBA para renomeação automática de arquivos PDF, aplicando expressões regulares (REGEX)
+            para identificar padrões como data, código do ativo e tipo de relatório diretamente no conteúdo
+            dos documentos. Elimina a renomeação manual e padroniza a nomenclatura de grandes volumes de arquivos.
+          </p>
+          <div class="tag-row">
+            <span class="tag">VBA</span>
+            <span class="tag">REGEX</span>
+            <span class="tag">Automação de arquivos</span>
+          </div>
+          <div class="project-links">
+            <span class="disabled">🔒 Repositório privado</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="project-card ghost">
+        <div>
+          <div class="plus">+</div>
+          <p>Próximo projeto em construção. Volte em breve para conferir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">// Trajetória</span>
+      <h2>Experiência profissional</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="when mono">MAI/2025 — ATUAL</span>
+        <h3>Analista de Qualidade</h3>
+        <p class="company">Águas do Piauí</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <h2>Vamos conversar sobre dados?</h2>
+        <p>Aberto a oportunidades como Analista de Dados / Cientista de Dados. Respondo rápido por e-mail ou LinkedIn.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:samuelrs74@gmail.com">✉ samuelrs74@gmail.com</a>
+        <a href="https://linkedin.com/in/samueloliveirama/" target="_blank" rel="noopener">in LinkedIn</a>
+        <a href="https://github.com/samuel-74/" target="_blank" rel="noopener">⌥ GitHub</a>
+      </div>
+    </div>
+    <p class="bottom-note">© 2026 Samuel Oliveira — construído com dados, café e Python.</p>
+  </div>
+</footer>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.project-card[data-stack]');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      cards.forEach(card => {
+        const stacks = card.dataset.stack.split(' ');
+        const show = filter === 'all' || stacks.includes(filter);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // Carrossel de imagens do card de projeto
+  document.querySelectorAll('.project-visual.carousel').forEach(carousel => {
+    const slides = carousel.querySelectorAll('.carousel-slide');
+    const dots = carousel.querySelectorAll('.carousel-dots button');
+    const prevBtn = carousel.querySelector('.carousel-nav.prev');
+    const nextBtn = carousel.querySelector('.carousel-nav.next');
+    let current = 0;
+
+    function goTo(index){
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    prevBtn.addEventListener('click', e => { e.preventDefault(); goTo(current - 1); });
+    nextBtn.addEventListener('click', e => { e.preventDefault(); goTo(current + 1); });
+    dots.forEach((dot, i) => dot.addEventListener('click', e => { e.preventDefault(); goTo(i); }));
+  });
+</script>
+
+</body>
+</html>
