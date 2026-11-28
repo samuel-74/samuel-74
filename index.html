@@ -130,6 +130,19 @@
     pointer-events: none; /* keeps hero links/buttons clickable; the component listens on window */
   }
 
+  /* Translucent panel behind the hero text for readability over the threads */
+  .hero-copy{
+    background: rgba(247, 250, 252, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+    border: 1px solid rgba(221, 230, 239, 0.8);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: 0 20px 40px -30px rgba(11,28,44,0.25);
+  }
+
+  @media (max-width: 720px){ .hero-copy{ padding: 22px 18px; } }
+
   .hero-inner{ position:relative; display:grid; grid-template-columns: 1.3fr 0.9fr; gap: 48px; align-items:center; }
 
   @media (max-width: 860px){ .hero-inner{ grid-template-columns: 1fr; } }
@@ -479,7 +492,7 @@
   <div class="hero-grid-bg"></div>
   <div class="hero-threads" id="heroThreads" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <div>
+    <div class="hero-copy">
       <div class="eyebrow"><span class="pulse"></span> Disponível para novos projetos</div>
       <h1>Transformo dados operacionais em <span>decisões estratégicas.</span></h1>
       <p class="lead">
@@ -770,7 +783,8 @@
           falloff: 0.5,
           pulses: 0.1,
           mirror: false,
-          fade: 0.2
+          fade: 0.2,
+          lightMode: true
         })
       )
     );
