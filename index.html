@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samuel Oliveira — Profissional de Dados</title>
+<title>Samuel Oliveira — Dados, Automação e PMO</title>
+<meta name="description" content="Portfólio de Samuel Oliveira: Analista de Planejamento &amp; PMO com foco em dados e tecnologia. Python, SQL, Power BI e automação para transformar dados operacionais em decisões.">
+<meta name="author" content="Samuel Oliveira">
+<meta name="theme-color" content="#F7FAFC">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Samuel Oliveira — Dados, Automação e PMO">
+<meta property="og:description" content="Python, SQL, Power BI e automação para transformar dados operacionais em decisões estratégicas.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232457E0'/%3E%3Cstop offset='1' stop-color='%2306AECD'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3ESO%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -267,8 +276,9 @@
   .section-head p{ color: var(--text-muted); margin-top:10px; }
 
   /* ---------- SKILLS ---------- */
-  .skills-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  @media (max-width: 900px){ .skills-grid{ grid-template-columns: repeat(2, 1fr); } }
+  .skills-grid{ display:grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  @media (max-width: 1000px){ .skills-grid{ grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px){ .skills-grid{ grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px){ .skills-grid{ grid-template-columns: 1fr; } }
 
   .skill-card{
@@ -398,6 +408,13 @@
 
   .project-body p.desc{ color: var(--text-muted); font-size:0.92rem; flex:1; }
 
+  .case{ display:flex; flex-direction:column; gap:10px; flex:1; }
+  .case dt{
+    font-family:'JetBrains Mono', monospace; font-size:0.7rem; text-transform:uppercase;
+    letter-spacing:0.08em; color: var(--accent-blue); margin-bottom:2px;
+  }
+  .case dd{ color: var(--text-muted); font-size:0.9rem; }
+
   .project-links{ display:flex; gap:14px; font-size:0.85rem; font-weight:500; margin-top:6px; }
   .project-links a{ color: var(--accent-blue); }
   .project-links a:hover{ text-decoration: underline; }
@@ -491,7 +508,18 @@
 
   .timeline-item{ position:relative; padding-bottom: 28px; }
   .timeline-item:last-child{ padding-bottom: 6px; }
-  .timeline-item .role-desc{ color: var(--text-muted); font-size:0.9rem; margin-top:8px; max-width: 60ch; }
+  .role-list{ margin-top:10px; padding-left:18px; color: var(--text-muted); font-size:0.9rem; max-width: 68ch; }
+  .role-list li{ margin-bottom:4px; }
+  .role-list li::marker{ color: var(--accent-cyan); }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 860px){ .edu-grid{ grid-template-columns: 1fr; } }
+  .edu-card .when{
+    font-family:'JetBrains Mono', monospace; font-size:0.74rem; color: var(--accent-blue); display:block; margin-bottom:10px;
+  }
+  .edu-card h3{ margin-bottom:4px; }
+  .edu-card .company{ color: var(--text-muted); font-size:0.9rem; }
   .timeline-item::before{
     content:''; position:absolute; left:-28px; top:5px; width:11px; height:11px; border-radius:50%;
     background: var(--surface); border: 2px solid var(--accent-blue);
@@ -549,6 +577,7 @@
       <a href="#skills">Skills</a>
       <a href="#projetos">Projetos</a>
       <a href="#experiencia">Experiência</a>
+      <a href="#formacao">Formação</a>
       <a href="#contato">Contato</a>
     </div>
     <a href="#contato" class="btn btn-ghost" style="padding:9px 18px; font-size:0.85rem;">Contato</a>
@@ -563,10 +592,9 @@
       <div class="eyebrow"><span class="pulse"></span> Disponível para novos projetos</div>
       <h1>Transformo dados operacionais em <span>decisões estratégicas.</span></h1>
       <p class="lead">
-        Analista de Dados focado no desenvolvimento de soluções analíticas, automação e inteligência de dados.
-        Experiência sólida no tratamento e análise de dados operacionais e de controle de qualidade,
-        utilizando Python, SQL, Power BI e Excel avançado para transformar volumes de dados em dashboards
-        estratégicos, automações de rotina e suporte à tomada de decisão.
+        Analista de Planejamento &amp; PMO na Aqua Pernambuco. Engenheiro de materiais que virou analista
+        de dados na prática: estruturo indicadores, automatizo relatórios e construo dashboards com
+        Python, SQL e Power BI.
       </p>
       <div class="hero-actions">
         <a href="#projetos" class="btn btn-primary">Ver projetos →</a>
@@ -637,8 +665,9 @@
         <div class="icon">DB</div>
         <h3>SQL</h3>
         <div class="tag-row">
-          <span class="tag">Consultas</span>
-          <span class="tag">Modelagem</span>
+          <span class="tag">Consultas e JOINs</span>
+          <span class="tag">Modelagem de dados</span>
+          <span class="tag">Bancos de dados</span>
         </div>
       </div>
 
@@ -656,10 +685,20 @@
         <div class="icon">XL</div>
         <h3>Excel</h3>
         <div class="tag-row">
-          <span class="tag">Avançado</span>
+          <span class="tag">Fórmulas avançadas</span>
           <span class="tag">VBA</span>
           <span class="tag">REGEX</span>
           <span class="tag">Power Query M</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon">PM</div>
+        <h3>Gestão &amp; PMO</h3>
+        <div class="tag-row">
+          <span class="tag">KPIs</span>
+          <span class="tag">Gestão de projetos</span>
+          <span class="tag">Acompanhamento de metas</span>
         </div>
       </div>
     </div>
@@ -704,11 +743,11 @@
             <h3>Report Semanal de Qualidade</h3>
             <span class="status-pill">Concluído</span>
           </div>
-          <p class="desc">
-            Estruturação, tratamento e visualização de dados de qualidade no setor de saneamento,
-            com um report automatizado enviado periodicamente por e-mail — reduzindo o trabalho manual
-            de consolidação e acelerando a tomada de decisão.
-          </p>
+          <dl class="case">
+            <div><dt>Problema</dt><dd>Consolidação manual e demorada dos dados de qualidade da água a cada ciclo de report.</dd></div>
+            <div><dt>Solução</dt><dd>Pipeline em Python (extração, tratamento e carga) alimentando um dashboard Power BI de atendimento e conformidade do plano amostral (Portaria GM/MS nº 888/21), com envio automático por e-mail.</dd></div>
+            <div><dt>Resultado</dt><dd>Report recorrente sem consolidação manual e visão clara de conformidade para as decisões do operacional.</dd></div>
+          </dl>
           <div class="tag-row">
             <span class="tag">Python</span>
             <span class="tag">Power BI</span>
@@ -731,11 +770,11 @@
             <h3>Renomeação automática com VBA</h3>
             <span class="status-pill">Concluído</span>
           </div>
-          <p class="desc">
-            Macro em VBA para renomeação automática de arquivos PDF, aplicando expressões regulares (REGEX)
-            para identificar padrões como data, código do ativo e tipo de relatório diretamente no conteúdo
-            dos documentos. Elimina a renomeação manual e padroniza a nomenclatura de grandes volumes de arquivos.
-          </p>
+          <dl class="case">
+            <div><dt>Problema</dt><dd>Triagem e renomeação manual de grandes volumes de relatórios em PDF, lenta e sujeita a erros.</dd></div>
+            <div><dt>Solução</dt><dd>Macro em VBA com expressões regulares (REGEX) que lê o conteúdo de cada documento e identifica data, código do ativo e tipo de relatório.</dd></div>
+            <div><dt>Resultado</dt><dd>Fim da etapa manual de renomeação e nomenclatura padronizada em todos os arquivos.</dd></div>
+          </dl>
           <div class="tag-row">
             <span class="tag">VBA</span>
             <span class="tag">REGEX</span>
@@ -767,14 +806,68 @@
     <div class="timeline">
       <div class="timeline-item">
         <span class="when mono">SET/2026 — ATUAL</span>
-        <h3>Analista de Planejamento &amp; PMO</h3>
-        <p class="company">Aqua Pernambuco</p>
-        <p class="role-desc">Atuação com foco em dados e tecnologia, apoiando o planejamento e o acompanhamento de projetos.</p>
+        <h3>Analista de Planejamento &amp; PMO II</h3>
+        <p class="company">Aqua Pernambuco · Recife, PE</p>
+        <ul class="role-list">
+          <li>Dashboards interativos que dão visibilidade ao andamento de projetos e à performance das áreas.</li>
+          <li>Automação de processos para reduzir tarefas manuais, ganhar eficiência e minimizar erros.</li>
+          <li>Estruturação e monitoramento de KPIs estratégicos e operacionais, alinhados às metas.</li>
+        </ul>
       </div>
       <div class="timeline-item">
-        <span class="when mono">MAI/2025 — AGO/2026</span>
+        <span class="when mono">MAR/2026 — AGO/2026</span>
         <h3>Analista de Qualidade</h3>
-        <p class="company">Águas do Piauí</p>
+        <p class="company">Águas do Piauí · Teresina, PI</p>
+        <ul class="role-list">
+          <li>Pipeline em Python (ETL) e BI para os reports de qualidade da água.</li>
+          <li>Dashboard de atendimento e conformidade do plano amostral (Portaria GM/MS nº 888/21).</li>
+          <li>Automação em VBA da triagem e catalogação de relatórios em PDF.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <span class="when mono">MAI/2025 — MAR/2026</span>
+        <h3>Analista de Laboratório</h3>
+        <p class="company">Águas do Piauí · Teresina, PI</p>
+        <ul class="role-list">
+          <li>Controle físico-químico e microbiológico de poços, rede de distribuição, ETAs e ETEs.</li>
+          <li>Organização de bancos de dados de qualidade e análise estatística de indicadores.</li>
+          <li>Emissão, revisão e organização de laudos técnicos para conformidade legal.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <span class="when mono">SET/2020 — SET/2024</span>
+        <h3>Iniciação Científica</h3>
+        <p class="company">Universidade Federal do Piauí</p>
+        <ul class="role-list">
+          <li>Pesquisa na área de cerâmicas avançadas, com rigor metodológico na coleta e análise de dados.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formacao">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">// Formação</span>
+      <h2>Formação acadêmica</h2>
+    </div>
+
+    <div class="edu-grid">
+      <div class="skill-card edu-card">
+        <span class="when mono">2026 — 2027 · em andamento</span>
+        <h3>MBA em Data Science, IA e Analytics</h3>
+        <p class="company">USP/Esalq</p>
+      </div>
+      <div class="skill-card edu-card">
+        <span class="when mono">2019 — 2025</span>
+        <h3>Bacharelado em Engenharia de Materiais</h3>
+        <p class="company">Universidade Federal do Piauí</p>
+      </div>
+      <div class="skill-card edu-card">
+        <span class="when mono">2025 — 2027 · em andamento</span>
+        <h3>Pós-graduação em Segurança do Trabalho</h3>
+        <p class="company">IPOG</p>
       </div>
     </div>
   </div>
@@ -786,12 +879,14 @@
     <div class="contact-card">
       <div>
         <h2>Vamos conversar sobre dados?</h2>
-        <p>Aberto a oportunidades como Analista de Dados / Cientista de Dados. Respondo rápido por e-mail ou LinkedIn.</p>
+        <p>Aberto a projetos freelance, parcerias e boas conversas sobre dados e automação. Respondo rápido por e-mail ou LinkedIn.</p>
       </div>
       <div class="contact-links">
         <a href="mailto:samuelrs74@gmail.com">✉ samuelrs74@gmail.com</a>
         <a href="https://linkedin.com/in/samueloliveirama/" target="_blank" rel="noopener">in LinkedIn</a>
         <a href="https://github.com/samuel-74/" target="_blank" rel="noopener">⌥ GitHub</a>
+        <a href="https://www.workana.com/freelancer/0a70316b59554b6c84712deb682fab17" target="_blank" rel="noopener">Workana ↗</a>
+        <a href="https://www.99freelas.com.br/user/Samuel_O" target="_blank" rel="noopener">99Freelas ↗</a>
       </div>
     </div>
     <p class="bottom-note">© 2026 Samuel Oliveira — construído com dados, café e Python.</p>
